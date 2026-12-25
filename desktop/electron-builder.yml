@@ -1,0 +1,105 @@
+appId: com.sidekick.desktop
+productName: Sidekick
+copyright: Copyright © Sidekick
+asar: true
+# Linux: the standalone CPython tree is copied by the afterPack hook, not by
+# extraResources. The hook verifies the copied interpreter (stdlib + deps) and
+# fails the build instead of producing an installer that cannot start Python.
+afterPack: build/after-pack-linux-python.cjs
+directories:
+  output: dist
+  buildResources: build
+files:
+  - main.mjs
+  - preload.cjs
+  - select-bootstrap.cjs
+  - package.json
+  - build/icon.png
+win:
+  icon: build/icon.png
+  executableName: sidekick
+  extraResources:
+    - from: ../packaging/windows/payload
+      to: sidekick
+      filter:
+        - "**/*"
+        - "**/*.zip"
+        - "**/*._pth"
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: zip
+      arch:
+        - x64
+  artifactName: ${productName}-${version}-win-${arch}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  allowElevation: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Sidekick
+  uninstallDisplayName: Sidekick
+  deleteAppDataOnUninstall: false
+  installerLanguages:
+    - zh_CN
+    - en_US
+  artifactName: ${productName}-Setup-${version}-win-${arch}.exe
+linux:
+  icon: build/icons
+  category: Development
+  executableName: sidekick
+  synopsis: Local multi-agent AI workbench
+  description: Sidekick — local multi-agent workbench for Linux / Kylin.
+  # electron-builder 26: only { entry?, desktopActions? } are valid here.
+  desktop:
+    entry:
+      Name: Sidekick
+      "Name[zh_CN]": Sidekick
+      Comment: Local multi-agent AI workbench
+      Categories: Development;Office;
+      Type: Application
+      Terminal: "false"
+      Icon: sidekick
+  extraResources:
+    - from: ../packaging/kylin/payload
+      to: sidekick
+      filter:
+        - "**/*"
+        - "**/*.py"
+        - "**/*.pyc"
+        - "**/*.so"
+        - "**/*.so.*"
+        # Copied by afterPack after this filter: one verified source of truth.
+        - "!python/**"
+  target:
+    - target: deb
+      arch:
+        - x64
+        - arm64
+    - target: AppImage
+      arch:
+        - x64
+        - arm64
+    - target: tar.gz
+      arch:
+        - x64
+        - arm64
+  artifactName: ${productName}-${version}-kylin-${arch}.${ext}
+deb:
+  afterInstall: build/linux-after-install.sh
+  packageName: sidekick
+  maintainer: Sidekick
+  depends:
+    - libgtk-3-0
+    - libnotify4
+    - libnss3
+    - libxss1
+    - libxtst6
+    - xdg-utils
+    - libatspi2.0-0
+    - libuuid1
+    - libsecret-1-0
+    - libasound2

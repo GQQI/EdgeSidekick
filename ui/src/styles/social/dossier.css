@@ -1,0 +1,568 @@
+/* 智能体资料库：分类、文件列表、正文和文件名栏。 */
+
+/* ── Agent dossier: a document workspace ───────────────────────────── */
+.social-sheet.social-sheet-landscape {
+  width: min(1000px, calc(100vw - 32px)) !important;
+  max-height: min(88vh, 840px) !important;
+  transition: width 0.16s ease, max-height 0.16s ease;
+}
+.social-sheet.social-sheet-landscape.social-sheet-wide {
+  width: min(1280px, calc(100vw - 32px)) !important;
+  height: min(80vh, 740px);
+  max-height: min(80vh, 740px) !important;
+}
+.social-sheet-no-avatar .social-sheet-body { grid-template-columns: minmax(0, 1fr); }
+.social-sheet-no-avatar .social-sheet-avatar-block { display: none; }
+/* Agent profile tabs share one fixed dialog size; only the inner layout changes. */
+.social-sheet.social-sheet-wide .social-sheet-body { align-items: stretch; }
+.social-sheet-wide .social-sheet-avatar-block { align-self: start; }
+.social-sheet-fields:has(.social-dossier) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px 0;
+  min-height: 0;
+}
+.social-dossier {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 2px 16px 12px;
+}
+.social-dossier-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.social-dossier-top-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.social-dossier-kicker {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted, #94a3b8);
+}
+.social-dossier-path {
+  max-width: min(640px, 64vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--muted, #94a3b8);
+}
+.social-dossier-top-meta { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.social-dossier-total { font-size: 11px; color: var(--muted, #94a3b8); }
+.social-dossier-notice {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  color: var(--social-accent, #2563eb);
+  background: color-mix(in srgb, var(--social-accent, #2563eb) 11%, transparent);
+}
+.social-dossier-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid color-mix(in srgb, var(--line, #cbd5e1) 85%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface-2, #f8fafc) 75%, transparent);
+}
+.social-dossier-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted, #6b7280);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.social-dossier-tab em {
+  padding: 2px 5px;
+  border-radius: 999px;
+  font-style: normal;
+  font-size: 10.5px;
+  line-height: 1;
+  color: var(--muted, #6b7280);
+  background: color-mix(in srgb, var(--ink, #1f2937) 7%, transparent);
+}
+.social-dossier-tab:hover {
+  color: var(--ink, #1f2937);
+  background: color-mix(in srgb, var(--social-accent, #2563eb) 7%, transparent);
+}
+.social-dossier-tab.on {
+  color: var(--social-accent, #2563eb);
+  background: var(--surface-strong, #fff);
+  box-shadow: 0 1px 2px color-mix(in srgb, #0f172a 10%, transparent);
+  font-weight: 600;
+}
+.social-dossier-tab.on em {
+  color: var(--social-accent, #2563eb);
+  background: color-mix(in srgb, var(--social-accent, #2563eb) 14%, transparent);
+}
+.social-dossier-body {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas: "list canvas" "list inspector";
+  gap: 10px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.social-dossier-side {
+  grid-area: list;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 10px;
+  border: 1px solid color-mix(in srgb, var(--line, #cbd5e1) 85%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface-2, #f8fafc) 72%, transparent);
+}
+.social-dossier-search { position: relative; flex: 0 0 auto; }
+.social-dossier-search svg {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted, #94a3b8);
+  pointer-events: none;
+}
+.social-dossier-search input {
+  width: 100%;
+  height: 32px;
+  box-sizing: border-box;
+  padding: 0 10px 0 30px;
+  border: 1px solid color-mix(in srgb, var(--line, #cbd5e1) 92%, transparent);
+  border-radius: 8px;
+  background: var(--surface-strong, #fff);
+  color: var(--ink, #1f2937);
+  font: inherit;
+  font-size: 12px;
+  outline: none;
+}
+.social-dossier-new {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 32px;
+  border: 1px dashed color-mix(in srgb, var(--social-accent, #2563eb) 38%, var(--line, #cbd5e1));
+  border-radius: 8px;
+  background: transparent;
+  color: var(--social-accent, #2563eb);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.social-dossier-new:hover { background: color-mix(in srgb, var(--social-accent, #2563eb) 8%, transparent); }
+.social-dossier-side-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px;
+  font-size: 10.5px;
+  color: var(--muted, #94a3b8);
+}
+.social-dossier-side-count em { font-style: normal; font-variant-numeric: tabular-nums; }
+.social-dossier-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin: 0 -2px;
+  padding: 0 2px;
+}
+.social-dossier-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding-top: 6px;
+  border-top: 1px solid color-mix(in srgb, var(--line, #cbd5e1) 70%, transparent);
+}
+.social-dossier-pager span {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted, #94a3b8);
+}
+.social-dossier-pager button {
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid color-mix(in srgb, var(--line, #cbd5e1) 88%, transparent);
+  border-radius: 6px;
+  background: var(--surface-strong, #fff);
+  color: var(--ink, #1f2937);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.social-dossier-pager button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.social-dossier-pager button:not(:disabled):hover {
+  border-color: color-mix(in srgb, var(--social-accent, #2563eb) 45%, var(--line, #cbd5e1));
+  color: var(--social-accent, #2563eb);
+}
+.social-dossier-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink, #1f2937);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+.social-dossier-file svg { flex: 0 0 auto; color: var(--muted, #94a3b8); }
+.social-dossier-file:hover { background: color-mix(in srgb, var(--social-accent, #2563eb) 7%, transparent); }
+.social-dossier-file.on {
+  color: var(--social-accent, #2563eb);
+  background: color-mix(in srgb, var(--social-accent, #2563eb) 11%, transparent);
+  font-weight: 600;
+}
+.social-dossier-file.on svg { color: var(--social-accent, #2563eb); }
+.social-dossier-file-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.social-dossier-pin { color: var(--social-accent, #2563eb) !important; }
+.social-dossier-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 22px 8px;
+  font-size: 11.5px;
+  color: var(--muted, #94a3b8);
+  text-align: center;
+}
+.social-dossier-empty svg { opacity: 0.45; }
+.social-dossier-empty-btn {
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--social-accent, #2563eb);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.social-dossier-editor {
+  grid-area: canvas;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+.social-dossier-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 32px;
+  padding: 0 2px;
+}
+.social-dossier-editor-title { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.social-dossier-editor-title > span {
+  flex: 0 0 auto;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted, #94a3b8);
+}
+.social-dossier-editor-tools { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.social-dossier-mode {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid color-mix(in srgb, var(--line, #cbd5e1) 88%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface-2, #f8fafc) 80%, transparent);
+}
+.social-dossier-mode button {
+  border: 0;
+  border-radius: 6px;
+  padding: 4px 9px;
+  background: transparent;
+  color: var(--muted, #6b7280);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.social-dossier-mode button.on {
+  background: var(--surface-strong, #fff);
+  color: var(--ink, #1f2937);
+  box-shadow: 0 1px 2px color-mix(in srgb, #0f172a 10%, transparent);
+  font-weight: 600;
+}
+.social-dossier-canvas {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 10px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--line, #cbd5e1) 85%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface-2, #f8fafc) 72%, transparent);
+}
+.social-dossier-paper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 18px 20px;
+  border: 1px solid color-mix(in srgb, var(--line, #cbd5e1) 88%, transparent);
+  border-radius: 10px;
+  background: var(--surface-strong, #fff);
+  box-shadow: 0 1px 2px color-mix(in srgb, #0f172a 8%, transparent);
+}
+.social-dossier-paper:focus-within {
+  border-color: var(--social-accent, #2563eb);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--social-accent, #2563eb) 12%, transparent);
+}
+.social-dossier-paper-input {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink, #1f2937);
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.75;
+  outline: none;
+  resize: none;
+}
+.social-dossier-paper-input::placeholder {
+  color: var(--muted, #94a3b8);
+  opacity: 1;
+}
+.social-dossier-preview {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+.social-dossier-preview-empty { margin: 0; font-size: 12.5px; color: var(--muted, #94a3b8); }
+.social-dossier-inspector {
+  grid-area: inspector;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+  min-height: 48px;
+  padding: 7px 12px;
+  border: 1px solid color-mix(in srgb, var(--line, #cbd5e1) 85%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface-2, #f8fafc) 60%, transparent);
+}
+.social-dossier-name-field {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex: 1 1 auto;
+  gap: 8px;
+  height: 32px;
+  min-width: 0;
+  font-size: inherit;
+}
+/* The agent editor lives inside a form; keep this row horizontal there too. */
+.social-form label.social-dossier-name-field,
+.social-sheet label.social-dossier-name-field {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.social-dossier-name-field .social-dossier-meta-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+}
+.social-dossier-name-target {
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-style: normal;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--social-accent, #2563eb);
+  background: color-mix(in srgb, var(--social-accent, #2563eb) 12%, transparent);
+}
+.social-dossier-meta-label {
+  flex: 0 0 auto;
+  font-size: 11px;
+  color: var(--muted, #6b7280);
+  white-space: nowrap;
+}
+.social-dossier-name-field .social-dossier-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 32px;
+}
+.social-dossier-meta-stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--muted, #94a3b8);
+  white-space: nowrap;
+}
+.social-dossier-meta-stats strong {
+  font-weight: 600;
+  color: var(--ink, #1f2937);
+  font-variant-numeric: tabular-nums;
+}
+.social-dossier-status {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  color: var(--muted, #6b7280);
+  background: color-mix(in srgb, var(--ink, #1f2937) 6%, transparent);
+}
+.social-dossier-status.dirty {
+  color: #b45309;
+  background: color-mix(in srgb, #f59e0b 15%, transparent);
+}
+.social-dossier-meta-actions { display: flex; gap: 6px; flex: 0 0 auto; }
+.social-dossier-name { position: relative; }
+.social-dossier-name input {
+  width: 100%;
+  height: 32px;
+  box-sizing: border-box;
+  padding: 0 38px 0 10px;
+  border: 1px solid color-mix(in srgb, var(--line, #cbd5e1) 92%, transparent);
+  border-radius: 8px;
+  background: var(--surface-strong, #fff);
+  color: var(--ink, #1f2937);
+  font: inherit;
+  font-size: 12.5px;
+  outline: none;
+}
+.social-dossier-name em {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-style: normal;
+  font-size: 11px;
+  color: var(--muted, #94a3b8);
+  pointer-events: none;
+}
+.social-dossier-search input:focus,
+.social-dossier-name input:focus {
+  border-color: var(--social-accent, #2563eb);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--social-accent, #2563eb) 15%, transparent);
+}
+.social-dossier-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--line, #cbd5e1) 88%, transparent);
+  border-radius: 7px;
+  background: var(--surface-strong, #fff);
+  color: var(--ink, #1f2937);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.social-dossier-btn:disabled { opacity: 0.5; cursor: default; }
+.social-dossier-btn.primary {
+  border-color: transparent;
+  background: var(--social-accent, #2563eb);
+  color: #fff;
+  font-weight: 600;
+}
+.social-dossier-btn.primary:not(:disabled):hover { filter: brightness(1.05); }
+.social-dossier-btn.ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted, #6b7280);
+}
+.social-dossier-btn.ghost:hover {
+  color: var(--ink, #1f2937);
+  background: color-mix(in srgb, var(--ink, #1f2937) 6%, transparent);
+}
+.social-dossier-btn.danger {
+  border-color: color-mix(in srgb, #ef4444 35%, transparent);
+  background: transparent;
+  color: #dc2626;
+}
+.social-dossier-btn.danger.confirm { border-color: transparent; background: #dc2626; color: #fff; }
+
+@media (max-width: 900px) {
+  .social-sheet.social-sheet-landscape,
+  .social-sheet.social-sheet-landscape.social-sheet-wide {
+    width: calc(100vw - 24px) !important;
+    height: min(90vh, 740px);
+    max-height: min(90vh, 740px) !important;
+  }
+  .social-dossier { padding-left: 12px; padding-right: 12px; }
+  .social-dossier-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "list" "canvas" "inspector";
+  }
+  .social-dossier-side { max-height: 168px; }
+  .social-dossier-editor { min-height: 220px; }
+  .social-dossier-inspector { flex-wrap: wrap; gap: 8px; min-height: 0; }
+  .social-dossier-name-field { flex-basis: 100%; }
+  .social-dossier-meta-stats { margin-left: 0; }
+  .social-dossier-paper { padding: 14px; }
+}
+
+@media (max-width: 600px) {
+  .social-dossier-name-field { flex-basis: 100%; }
+  .social-dossier-meta-actions { margin-left: 0; }
+}
+
+html[data-theme="dark"] .social-dossier-search input,
+html[data-theme="dark"] .social-dossier-pager button,
+html[data-theme="dark"] .social-dossier-name input,
+html[data-theme="dark"] .social-dossier-paper,
+html[data-theme="dark"] .social-dossier-mode button.on,
+html[data-theme="dark"] .social-dossier-btn:not(.primary):not(.ghost):not(.confirm) {
+  background: var(--surface-2, #1c222c);
+  color: var(--ink, #f3f4f6);
+}
+html[data-theme="dark"] .social-dossier-side,
+html[data-theme="dark"] .social-dossier-canvas,
+html[data-theme="dark"] .social-dossier-inspector {
+  background: color-mix(in srgb, var(--surface-2, #1c222c) 82%, transparent);
+}
+html[data-theme="dark"] .social-dossier-tab.on { background: var(--surface-2, #1c222c); }
+html[data-theme="dark"] .social-dossier-status.dirty {
+  color: #fbbf24;
+  background: color-mix(in srgb, #f59e0b 20%, transparent);
+}
+

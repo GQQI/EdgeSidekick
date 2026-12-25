@@ -1,0 +1,393 @@
+{
+  "schema": 1,
+  "id": "ragflow",
+  "name": "RAGFlow 知识库",
+  "version": "1.1.0",
+  "author": "EdgeSidekick",
+  "source": "基于 RAGFlow 0.21.1 HTTP API",
+  "description": "连接 RAGFlow 知识库：登录验证、数据集管理、文档上传与切片、切片增删改查、向量检索，以及对话和 Agent 问答。支持 API Key 与账号密码两种认证方式。",
+  "category": "知识库",
+  "tags": ["ragflow", "rag", "knowledge base", "retrieval", "chunk", "document"],
+  "icon": "icon.svg",
+  "entry": "main.py",
+  "timeout": 180,
+  "network": ["localhost", "127.0.0.1"],
+  "credentials": [
+    {
+      "name": "base_url",
+      "label": "RAGFlow 地址",
+      "type": "text",
+      "required": false,
+      "default": "http://127.0.0.1:9380",
+      "placeholder": "http://127.0.0.1:9380",
+      "help": "RAGFlow Web 服务地址，只写到主机和端口即可；带 /api/v1 或 /v1 也可以。远程部署请确保本机可访问。"
+    },
+    {
+      "name": "auth_mode",
+      "label": "认证方式",
+      "type": "select",
+      "required": false,
+      "default": "api_key",
+      "options": [
+        {"value": "api_key", "label": "API Key（推荐，功能完整）"},
+        {"value": "password", "label": "账号密码（网页登录，对话/Agent 不可用）"}
+      ],
+      "help": "API Key 在 RAGFlow 界面右上角头像 → API → API Key 创建。账号密码模式每次调用会用登录接口换取临时令牌。"
+    },
+    {
+      "name": "api_key",
+      "label": "RAGFlow API Key",
+      "type": "secret",
+      "required": false,
+      "placeholder": "ragflow-…",
+      "help": "认证方式为 api_key 时必填。在 RAGFlow 界面右上角头像 → API → API Key 中创建。"
+    },
+    {
+      "name": "email",
+      "label": "登录邮箱",
+      "type": "text",
+      "required": false,
+      "placeholder": "you@example.com",
+      "help": "认证方式为 password 时必填。"
+    },
+    {
+      "name": "password",
+      "label": "登录密码",
+      "type": "secret",
+      "required": false,
+      "help": "认证方式为 password 时必填；密码会按 RAGFlow 网页端相同方式加密后发送，不会写入磁盘明文。"
+    }
+  ],
+  "tools": [
+    {
+      "name": "login",
+      "label": "登录 / 验证连接",
+      "readonly": true,
+      "description": "Log in to RAGFlow and verify the configured credentials. In api_key mode it validates the API key; in password mode it performs the web login and returns the user profile. Use this first when the connection or credentials are uncertain.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "return_token": {
+            "type": "boolean",
+            "description": "password 模式下是否返回临时 Authorization 令牌（默认 false）"
+          }
+        }
+      }
+    },
+    {
+      "name": "list_datasets",
+      "label": "列出数据集",
+      "readonly": true,
+      "description": "List RAGFlow knowledge bases (datasets) with id, name, document/chunk counts, chunking method and embedding model. Filter by name substring. Use the returned ids for documents, chunks and retrieval.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string", "description": "按名称模糊过滤，可留空"},
+          "page": {"type": "integer", "description": "页码，从 1 开始，默认 1"},
+          "page_size": {"type": "integer", "description": "每页数量，默认 30，最大 200"}
+        }
+      }
+    },
+    {
+      "name": "create_dataset",
+      "label": "创建数据集",
+      "readonly": false,
+      "description": "Create a new RAGFlow knowledge base (dataset). Optional chunk_method controls how documents are split (naive/document, qa, paper, book, laws, manual, table, presentation, picture, one, email, tag). Confirm the name with the user first.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string", "description": "数据集名称（必填，需唯一）"},
+          "description": {"type": "string", "description": "描述"},
+          "chunk_method": {
+            "type": "string",
+            "enum": ["naive", "book", "email", "laws", "manual", "one", "paper", "picture", "presentation", "qa", "table", "tag"],
+            "description": "默认切片方法，默认 naive。账号密码模式仅映射为 parser_id"
+          },
+          "embedding_model": {"type": "string", "description": "嵌入模型名，例如 BAAI/bge-large-zh-v1.5；仅 API Key 模式支持"},
+          "permission": {"type": "string", "enum": ["me", "team"], "description": "权限，仅 API Key 模式支持"},
+          "parser_config": {"type": "object", "description": "解析/切片配置（仅 API Key 模式），例如 {\"chunk_token_num\": 512, \"delimiter\": \"\\n\", \"layout_recognize\": \"DeepDOC\", \"auto_keywords\": 0, \"auto_questions\": 0}"}
+        },
+        "required": ["name"]
+      }
+    },
+    {
+      "name": "update_dataset",
+      "label": "更新数据集",
+      "readonly": false,
+      "description": "Rename or change the description / chunking method / embedding model of an existing dataset. Only provided fields are changed.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "dataset_id": {"type": "string", "description": "数据集 id"},
+          "name": {"type": "string", "description": "新名称"},
+          "description": {"type": "string", "description": "新描述"},
+          "chunk_method": {
+            "type": "string",
+            "enum": ["naive", "book", "email", "laws", "manual", "one", "paper", "picture", "presentation", "qa", "table", "tag"],
+            "description": "新切片方法"
+          },
+          "embedding_model": {"type": "string", "description": "新嵌入模型（仅 API Key 模式）"},
+          "permission": {"type": "string", "enum": ["me", "team"], "description": "新权限（仅 API Key 模式）"},
+          "parser_config": {"type": "object", "description": "新的解析/切片配置（仅 API Key 模式），会与现有配置深度合并"}
+        },
+        "required": ["dataset_id"]
+      }
+    },
+    {
+      "name": "delete_datasets",
+      "label": "删除数据集",
+      "readonly": false,
+      "description": "Delete one or more datasets and all of their documents and chunks. Irreversible — confirm the dataset ids and names with the user before calling.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "dataset_ids": {"type": "array", "items": {"type": "string"}, "description": "要删除的数据集 id 列表"}
+        },
+        "required": ["dataset_ids"]
+      }
+    },
+    {
+      "name": "list_documents",
+      "label": "列出文档",
+      "readonly": true,
+      "description": "List documents in a dataset with their processing status (run: UNSTART/RUNNING/DONE/FAIL/CANCEL), progress, chunk_count and token_count. Use it to poll after parse_documents or upload_document. Supports keyword search.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "dataset_id": {"type": "string", "description": "数据集 id"},
+          "keywords": {"type": "string", "description": "按文件名搜索"},
+          "page": {"type": "integer", "description": "页码，默认 1"},
+          "page_size": {"type": "integer", "description": "每页数量，默认 30，最大 200"}
+        },
+        "required": ["dataset_id"]
+      }
+    },
+    {
+      "name": "upload_document",
+      "label": "上传文档",
+      "readonly": false,
+      "description": "Upload a local file (file_path) or inline text (content + filename) into a RAGFlow dataset, then optionally start chunking immediately (auto_parse default true). Supported formats follow RAGFlow: pdf, docx, txt, md, html, xlsx, pptx, csv and more.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "dataset_id": {"type": "string", "description": "数据集 id"},
+          "file_path": {"type": "string", "description": "本机文件绝对路径，例如 E:/docs/manual.pdf；与 content 二选一"},
+          "content": {"type": "string", "description": "文本内容；file_path 为空时使用"},
+          "filename": {"type": "string", "description": "上传后的文件名；使用 content 时建议填写并带扩展名"},
+          "auto_parse": {"type": "boolean", "description": "上传后立即开始切片，默认 true"}
+        },
+        "required": ["dataset_id"]
+      }
+    },
+    {
+      "name": "parse_documents",
+      "label": "开始文档切片",
+      "readonly": false,
+      "description": "Start RAGFlow's asynchronous parsing/chunking for one or more documents. Poll list_documents until run is DONE, then inspect list_chunks or call retrieve. delete_existing re-parses from scratch (default true).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "dataset_id": {"type": "string", "description": "数据集 id"},
+          "document_ids": {"type": "array", "items": {"type": "string"}, "description": "要解析的文档 id 列表"},
+          "delete_existing": {"type": "boolean", "description": "重新解析前清空已有切片，默认 true"}
+        },
+        "required": ["dataset_id", "document_ids"]
+      }
+    },
+    {
+      "name": "stop_parsing",
+      "label": "停止切片",
+      "readonly": false,
+      "description": "Cancel an in-progress document parsing/chunking job.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "dataset_id": {"type": "string", "description": "数据集 id"},
+          "document_ids": {"type": "array", "items": {"type": "string"}, "description": "文档 id 列表"}
+        },
+        "required": ["dataset_id", "document_ids"]
+      }
+    },
+    {
+      "name": "delete_documents",
+      "label": "删除文档",
+      "readonly": false,
+      "description": "Delete documents from a dataset together with their chunks. Irreversible — confirm with the user first.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "dataset_id": {"type": "string", "description": "数据集 id"},
+          "document_ids": {"type": "array", "items": {"type": "string"}, "description": "文档 id 列表"}
+        },
+        "required": ["dataset_id", "document_ids"]
+      }
+    },
+    {
+      "name": "list_chunks",
+      "label": "查看切片",
+      "readonly": true,
+      "description": "List the chunks of a document, including chunk id, content, keywords, questions and availability. Supports keyword/highlight search within the document. When chunk_id is provided, return that single chunk instead (useful before editing). Use it after parsing to inspect or verify chunking quality.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "dataset_id": {"type": "string", "description": "数据集 id"},
+          "document_id": {"type": "string", "description": "文档 id"},
+          "chunk_id": {"type": "string", "description": "只读取该切片；留空则列出文档切片"},
+          "keywords": {"type": "string", "description": "在切片内容中搜索"},
+          "page": {"type": "integer", "description": "页码，默认 1"},
+          "page_size": {"type": "integer", "description": "每页数量，默认 30，最大 200"}
+        },
+        "required": ["dataset_id", "document_id"]
+      }
+    },
+    {
+      "name": "add_chunk",
+      "label": "新增切片",
+      "readonly": false,
+      "description": "Manually add a chunk to a document. RAGFlow computes its embedding, so the embedding model of the dataset must be available.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "dataset_id": {"type": "string", "description": "数据集 id"},
+          "document_id": {"type": "string", "description": "文档 id"},
+          "content": {"type": "string", "description": "切片正文"},
+          "important_keywords": {"type": "array", "items": {"type": "string"}, "description": "重要关键词"},
+          "questions": {"type": "array", "items": {"type": "string"}, "description": "该切片能回答的问题"}
+        },
+        "required": ["dataset_id", "document_id", "content"]
+      }
+    },
+    {
+      "name": "update_chunk",
+      "label": "更新切片",
+      "readonly": false,
+      "description": "Edit a chunk's content, important keywords, questions, or enable/disable it. Changing content re-computes the embedding.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "dataset_id": {"type": "string", "description": "数据集 id"},
+          "document_id": {"type": "string", "description": "文档 id"},
+          "chunk_id": {"type": "string", "description": "切片 id"},
+          "content": {"type": "string", "description": "新正文"},
+          "important_keywords": {"type": "array", "items": {"type": "string"}, "description": "新关键词列表"},
+          "questions": {"type": "array", "items": {"type": "string"}, "description": "新问题列表"},
+          "available": {"type": "boolean", "description": "是否启用该切片"}
+        },
+        "required": ["dataset_id", "document_id", "chunk_id"]
+      }
+    },
+    {
+      "name": "delete_chunks",
+      "label": "删除切片",
+      "readonly": false,
+      "description": "Delete specific chunks from a document. Irreversible — confirm with the user first.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "dataset_id": {"type": "string", "description": "数据集 id"},
+          "document_id": {"type": "string", "description": "文档 id"},
+          "chunk_ids": {"type": "array", "items": {"type": "string"}, "description": "切片 id 列表"}
+        },
+        "required": ["dataset_id", "document_id", "chunk_ids"]
+      }
+    },
+    {
+      "name": "retrieve",
+      "label": "知识库检索",
+      "readonly": true,
+      "description": "Semantic + keyword retrieval over one or more RAGFlow datasets. Accepts dataset_ids and/or dataset_names. Returns ranked chunks with content, similarity, document and dataset ids. Use this for RAG answers with citations.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "question": {"type": "string", "description": "检索问题 / query"},
+          "dataset_ids": {"type": "array", "items": {"type": "string"}, "description": "数据集 id 列表；与 dataset_names 至少提供一个"},
+          "dataset_names": {"type": "array", "items": {"type": "string"}, "description": "数据集名称列表，插件会自动解析为 id"},
+          "document_ids": {"type": "array", "items": {"type": "string"}, "description": "只在这些文档中检索"},
+          "page": {"type": "integer", "description": "结果页码，默认 1"},
+          "page_size": {"type": "integer", "description": "返回切片数，默认 30，最大 100"},
+          "top_k": {"type": "integer", "description": "候选切片数，默认 1024"},
+          "similarity_threshold": {"type": "number", "description": "相似度阈值，默认 0.2"},
+          "vector_similarity_weight": {"type": "number", "description": "向量相似度权重，默认 0.3"},
+          "keyword": {"type": "boolean", "description": "是否让 LLM 提取关键词辅助检索，默认 false"},
+          "use_kg": {"type": "boolean", "description": "是否使用知识图谱，默认 false"},
+          "highlight": {"type": "boolean", "description": "是否高亮命中词，默认 false"},
+          "rerank_id": {"type": "string", "description": "重排模型名"},
+          "cross_languages": {"type": "array", "items": {"type": "string"}, "description": "跨语言检索目标语言，如 [\"english\"]"}
+        },
+        "required": ["question"]
+      }
+    },
+    {
+      "name": "list_chats",
+      "label": "列出对话",
+      "readonly": true,
+      "description": "List RAGFlow chat assistants bound to datasets. Requires API Key mode.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "page": {"type": "integer", "description": "页码，默认 1"},
+          "page_size": {"type": "integer", "description": "每页数量，默认 30"}
+        }
+      }
+    },
+    {
+      "name": "create_chat",
+      "label": "创建对话",
+      "readonly": false,
+      "description": "Create a RAGFlow chat assistant over one or more already-parsed datasets. Requires API Key mode. Use ask afterwards.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string", "description": "对话名称（必填，租户内唯一）"},
+          "dataset_ids": {"type": "array", "items": {"type": "string"}, "description": "绑定的数据集 id 列表"},
+          "model_name": {"type": "string", "description": "可选聊天模型名，默认使用租户默认模型"}
+        },
+        "required": ["name", "dataset_ids"]
+      }
+    },
+    {
+      "name": "ask",
+      "label": "对话问答",
+      "readonly": true,
+      "description": "Ask a question through RAGFlow's chat assistant (retrieval + LLM) and get a final answer with reference chunks. Requires API Key mode. Pass session_id to continue a conversation; omit it to start a new session.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "chat_id": {"type": "string", "description": "对话 id（来自 list_chats / create_chat）"},
+          "question": {"type": "string", "description": "用户问题"},
+          "session_id": {"type": "string", "description": "已有会话 id；留空则新建会话"},
+          "session_name": {"type": "string", "description": "新会话名称，可选"}
+        },
+        "required": ["chat_id", "question"]
+      }
+    },
+    {
+      "name": "list_agents",
+      "label": "列出 Agent",
+      "readonly": true,
+      "description": "List RAGFlow agents (canvas applications). Requires API Key mode.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "page": {"type": "integer", "description": "页码，默认 1"},
+          "page_size": {"type": "integer", "description": "每页数量，默认 30"}
+        }
+      }
+    },
+    {
+      "name": "run_agent",
+      "label": "运行 Agent",
+      "readonly": true,
+      "description": "Run a RAGFlow agent with a question and return its final answer and references. Requires API Key mode. Pass session_id to continue a conversation.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "agent_id": {"type": "string", "description": "Agent id（来自 list_agents）"},
+          "question": {"type": "string", "description": "用户问题"},
+          "session_id": {"type": "string", "description": "已有会话 id；留空则新建会话"}
+        },
+        "required": ["agent_id", "question"]
+      }
+    }
+  ]
+}

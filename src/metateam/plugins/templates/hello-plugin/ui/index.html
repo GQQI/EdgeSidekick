@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>你好插件</title>
+  <style>
+    html, body { margin: 0; height: 100%; }
+    body {
+      box-sizing: border-box;
+      padding: 12px;
+      color: #1a1a1a;
+      background: #fff;
+      font: 14px/1.5 "Microsoft YaHei", sans-serif;
+    }
+    body[data-slot="overlay"] {
+      padding: 8px 0;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 6px 10px;
+      background: #4d6bfe;
+      color: #fff;
+      cursor: pointer;
+    }
+    body[data-slot="overlay"] button {
+      writing-mode: vertical-rl;
+      padding: 10px 4px;
+      border-radius: 6px;
+    }
+    #out { margin: 10px 0 0; white-space: pre-wrap; word-break: break-word; }
+    body[data-slot="overlay"] #out { display: none; }
+  </style>
+</head>
+<body>
+  <button id="go" type="button">打招呼</button>
+  <p id="out">页面已挂上。点按钮会调用本插件的 greet。</p>
+  <script>
+    var out = document.getElementById("out");
+    window.sidekick.ready = function (info) {
+      document.body.dataset.slot = info && info.slot || "";
+      if (info && info.slot === "overlay") out.textContent = "";
+    };
+    document.getElementById("go").onclick = function () {
+      window.sidekick.invoke("greet", { name: "Sidekick" }).then(function (result) {
+        var text = result && result.message ? result.message : JSON.stringify(result);
+        out.textContent = text;
+        if (document.body.dataset.slot === "overlay") window.alert(text);
+      }).catch(function (error) {
+        out.textContent = error.message || String(error);
+      });
+    };
+  </script>
+</body>
+</html>

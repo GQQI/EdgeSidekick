@@ -1,0 +1,208 @@
+/* 智能体编辑器的页签、人设高度和资料库分区。 */
+
+/* Agent editor: same tabs for create and edit. The body scrolls; tabs stay put. */
+.social-sheet.social-sheet-wide > .social-agent-editor,
+.social-sheet.social-sheet-agent > .social-agent-editor,
+.social-shell > .social-agent-editor {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0 0 8px;
+}
+.social-agent-editor-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px 18px 8px;
+}
+.social-agent-editor .social-form-actions,
+.social-agent-editor .social-sheet-footer {
+  flex: 0 0 auto;
+  margin: 0 16px;
+}
+.social-agent-editor .social-sheet-tabs { padding-left: 18px; padding-right: 18px; }
+
+/* Persona: the textarea fills the dialog instead of a fixed 5-row box. */
+.social-agent-editor-body.has-persona {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.social-agent-editor-body.has-persona > .social-field {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+.social-agent-editor-body.has-persona .social-persona-box,
+.social-agent-editor-body.has-persona .social-persona-preview {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  max-height: none;
+}
+.social-agent-editor-body.has-persona .social-persona-box textarea {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 340px;
+  resize: none;
+}
+.social-agent-editor-body.has-persona .social-persona-preview { overflow: auto; }
+
+/* Dossier: fixed header/tabs, the list + paper split the remaining height. */
+.social-agent-editor-body.has-dossier {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+.social-agent-editor .social-dossier {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 0 0 8px;
+}
+.social-agent-editor .social-dossier-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-columns: 208px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.social-agent-editor .social-dossier-editor,
+.social-agent-editor .social-dossier-canvas,
+.social-agent-editor .social-dossier-paper {
+  min-height: 0;
+}
+.social-agent-editor .social-dossier-paper { max-width: none; }
+
+.social-folder-pick { position: relative; }
+.social-folder-pick-btn,
+.social-sheet-field select,
+.social-field select,
+.social-create-form select {
+  width: 100%;
+  min-height: 42px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--line, rgba(15, 23, 42, 0.16));
+  background: var(--surface-strong, #fff);
+  color: var(--ink, #0f172a);
+  padding: 10px 12px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.social-folder-pick-btn em {
+  font-style: normal;
+  color: var(--muted, #64748b);
+}
+.social-folder-pick-menu {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  max-height: 240px;
+  overflow: auto;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--line, rgba(15, 23, 42, 0.12));
+  background: var(--surface-strong, #fff);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16);
+}
+.social-folder-pick-menu button {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+.social-folder-pick-menu button.on,
+.social-folder-pick-menu button:hover {
+  background: color-mix(in srgb, var(--social-accent, #2563eb) 12%, transparent);
+}
+html[data-theme="dark"] .social-folder-pick-btn,
+html[data-theme="dark"] .social-folder-pick-menu {
+  background: var(--surface-2, #1c222c);
+  color: var(--ink, #f8fafc);
+  border-color: rgba(148, 163, 184, 0.28);
+}
+
+.social-skill-bind { display: flex; flex-direction: column; gap: 10px; }
+.social-skill-hint,
+.social-skill-status { margin: 0; color: var(--muted, #64748b); font-size: 0.84rem; }
+.social-skill-status { color: var(--ink, #1f2937); font-weight: 600; }
+.social-skill-toolbar { display: flex; gap: 8px; }
+.social-skill-toolbar input { flex: 1; }
+.social-skill-notice { color: #b45309; font-size: 0.82rem; }
+.social-skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+.social-skill-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  border: 1px solid var(--line, rgba(15, 23, 42, 0.14));
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--surface-strong, #fff);
+  color: inherit;
+  cursor: pointer;
+}
+.social-skill-card.on {
+  border-color: var(--social-accent, #2563eb);
+  background: color-mix(in srgb, var(--social-accent, #2563eb) 10%, var(--surface-strong, #fff));
+}
+.social-skill-tick {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line, rgba(15, 23, 42, 0.28));
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  flex: 0 0 auto;
+}
+.social-skill-tick.on {
+  background: var(--social-accent, #2563eb);
+  border-color: var(--social-accent, #2563eb);
+  color: #fff;
+}
+.social-skill-copy { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+.social-skill-copy strong { font-size: 0.86rem; }
+.social-skill-copy em {
+  font-style: normal;
+  color: var(--muted, #64748b);
+  font-size: 0.75rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.social-skill-missing { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+html[data-theme="dark"] .social-skill-card {
+  background: var(--surface-2, #1c222c);
+  border-color: rgba(148, 163, 184, 0.24);
+}
+html[data-theme="dark"] .social-skill-card.on {
+  background: color-mix(in srgb, var(--social-accent, #60a5fa) 16%, var(--surface-2, #1c222c));
+}

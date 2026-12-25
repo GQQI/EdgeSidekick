@@ -1,0 +1,145 @@
+/* 气泡上的时间和复制，以及会话列表的分组和分页。 */
+
+/* Bubble hover meta: time + copy */
+.social-bubble-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.social-bubble-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  font-size: 11px;
+  color: var(--muted, #94a3b8);
+  padding: 0 2px;
+  user-select: none;
+}
+.social-msg:hover .social-bubble-meta,
+.social-bubble-wrap:hover .social-bubble-meta,
+.social-bubble-meta:focus-within {
+  opacity: 1;
+}
+.social-msg.user .social-bubble-meta {
+  justify-content: flex-end;
+}
+.social-bubble-copy {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.social-bubble-copy:hover {
+  color: var(--ink, #334155);
+}
+
+
+/* Social list folders + pager */
+.social-folder-chips {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  padding: 0 2px 8px;
+  overflow-x: auto;
+}
+.social-folder-chip {
+  flex: 0 0 auto;
+  border: 1px solid var(--border, #d0d7de);
+  background: var(--panel, #fff);
+  color: inherit;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.social-folder-chip-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+.social-folder-chip.on {
+  background: var(--accent, #3b82f6);
+  border-color: transparent;
+  color: #fff;
+}
+.social-folder-chip-delete {
+  flex: 0 0 auto;
+  border: 1px solid color-mix(in srgb, var(--danger, #dc2626) 45%, transparent);
+  background: transparent;
+  color: var(--danger, #dc2626);
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.social-folder-chip-add {
+  opacity: 0.85;
+}
+.social-sheet-narrow {
+  width: min(420px, calc(100vw - 32px)) !important;
+  max-height: min(80vh, 380px) !important;
+  border-radius: 16px !important;
+}
+.social-folder-modal-body { padding: 12px 16px 4px; }
+.social-folder-modal-body .social-sheet-field { padding: 0; }
+.social-sheet-narrow .social-sheet-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.social-form-avatar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 2px 0;
+}
+.social-form-avatar-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  line-height: 0;
+  cursor: pointer;
+}
+.social-form-avatar-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.social-list-meta {
+  padding: 0 4px 6px;
+  font-size: 12px;
+}
+.social-folder-badge {
+  flex: 0 0 auto;
+  max-width: 7em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  background: color-mix(in srgb, var(--accent, #3b82f6) 16%, transparent);
+  color: var(--accent, #3b82f6);
+}
+html[data-theme="dark"] .social-folder-chip {
+  border-color: #3a3f46;
+  background: #1c1f24;
+}
+html[data-theme="dark"] .social-folder-chip.on {
+  background: #3b82f6;
+  color: #fff;
+}
+

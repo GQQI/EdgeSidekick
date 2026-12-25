@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base href="/EdgeSidekick/">
+<script>document.documentElement.classList.add("js");</script>
+<meta name="description" content="EdgeSidekick — 开源、本地优先的 AI 工作台。">
+<title>EdgeSidekick · 本地 AI 工作台</title>
+<link rel="icon" href="/EdgeSidekick/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/EdgeSidekick/css/style.css">
+</head>
+<body data-page="home">
+<nav class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top">
+      <img class="logo-icon" src="/EdgeSidekick/assets/brand-icon.png" width="40" height="40" alt="EdgeSidekick">
+      <span class="logo-text">EdgeSidekick</span>
+    </a>
+    <div class="nav-actions">
+      <div class="nav-switches" role="group" aria-label="Language and theme">
+        <button class="switch-btn" id="langToggle" type="button" title="Switch language" aria-label="Switch language">
+          <span id="langToggleLabel">EN</span>
+        </button>
+        <button class="switch-btn" id="themeToggle" type="button" title="Toggle theme" aria-label="Toggle theme">
+          <svg class="ico" id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="hero-badge"><i></i><span data-i18n="badge">开源 · 本地优先</span></span>
+        <h1><span class="grad">EdgeSidekick</span><br><span data-i18n="hero_title_sub">本地 AI 工作台</span></h1>
+        <p class="hero-lead" data-i18n="hero_lead">面向项目任务的本地 AI 工作台，整合模型、浏览器与可扩展工具。</p>
+        <div class="hero-cta">
+          <a class="btn btn-p" href="#download" data-i18n="hero_cta1">下载 Windows 安装包</a>
+        </div>
+      </div>
+      <div class="shot-frame reveal reveal-d2">
+        <div class="shot-bar"><i></i><i></i><i></i><span>http://127.0.0.1:8787</span></div>
+        <img src="/EdgeSidekick/assets/gallery-workbench-light.png" alt="EdgeSidekick workbench">
+      </div>
+    </div>
+  </header>
+
+  <section class="section alt" id="architecture">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="arch_eyebrow">HOW IT WORKS</span>
+        <h2 class="sec-title" data-i18n="arch_title">任务执行流程</h2>
+      </div>
+      <div class="arch reveal reveal-d1">
+        <!-- Inline SVG host: never an <a href> download -->
+        <div class="arch-frame" id="archInline" role="img" aria-label="EdgeSidekick task workflow"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="features_eyebrow">FEATURES</span>
+        <h2 class="sec-title" data-i18n="home_feat_title">功能概览</h2>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card reveal reveal-d1"><span class="feature-icon">01</span><h3 data-i18n="f_workspace_t">项目工作区</h3><p data-i18n="f_workspace_d">项目文件、对话与任务集中管理。</p></article>
+        <article class="feature-card reveal reveal-d2"><span class="feature-icon">02</span><h3 data-i18n="f_agent_t">智能体协作</h3><p data-i18n="f_agent_d">拆分子任务，并行执行并汇总结果。</p></article>
+        <article class="feature-card reveal reveal-d3"><span class="feature-icon">03</span><h3 data-i18n="f_models_t">模型配置</h3><p data-i18n="f_models_d">支持 OpenAI 兼容接口、DeepSeek、Ollama 等。</p></article>
+        <article class="feature-card reveal reveal-d1"><span class="feature-icon">04</span><h3 data-i18n="f_browser_t">浏览器操作</h3><p data-i18n="f_browser_d">内置网页浏览与页面元素交互能力。</p></article>
+        <article class="feature-card reveal reveal-d2"><span class="feature-icon">05</span><h3 data-i18n="f_extend_t">工具扩展</h3><p data-i18n="f_extend_d">通过 Skills、MCP 和插件接入额外工具。</p></article>
+        <article class="feature-card reveal reveal-d3"><span class="feature-icon">06</span><h3 data-i18n="f_desktop_t">桌面应用</h3><p data-i18n="f_desktop_d">提供 Windows、麒麟与 Linux 版本。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="demo">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="demo_eyebrow">PREVIEW</span>
+        <h2 class="sec-title" data-i18n="demo_title">界面演示</h2>
+      </div>
+      <div class="video-frame reveal reveal-d1">
+        <video
+          class="demo-video"
+          controls
+          playsinline
+          preload="metadata"
+          poster="/EdgeSidekick/assets/gallery-workbench-light.png"
+          aria-label="EdgeSidekick intro demo">
+          <source src="/EdgeSidekick/assets/edgesidekick-intro.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Download</span>
+        <h2 class="sec-title" data-i18n="dl_page_title">下载</h2>
+      </div>
+
+      <div class="card reveal" id="win" style="margin-top:24px">
+        <span class="os">WINDOWS · x64</span>
+        <h3 data-i18n="dl_win_title">Windows 安装包</h3>
+        <p data-i18n="dl_win_desc">适用于 Windows x64 的桌面安装包。</p>
+        <div class="dl-hero">
+          <a class="btn btn-p" id="dlSetup" href="https://github.com/GQQI/EdgeSidekick/releases/latest/download/EdgeSidekick-Setup-0.3.1-win-x64.exe" data-i18n="dl_btn">下载安装包</a>
+          <a class="btn btn-g" id="dlZip" href="https://github.com/GQQI/EdgeSidekick/releases/latest/download/EdgeSidekick-0.3.1-win-x64.zip" data-i18n="dl_zip">便携版 ZIP</a>
+          <a class="btn btn-g" id="dlReleases" href="https://github.com/GQQI/EdgeSidekick/releases" data-i18n="dl_releases">GitHub Releases</a>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal">
+        <div class="card"><span class="os">KYLIN · LINUX</span><h3 data-i18n="d2t">麒麟 / Linux</h3><p data-i18n="d2d">提供 deb、AppImage 与 tar.gz 安装包。</p><span class="fmt">.deb / AppImage</span></div>
+        <div class="card"><span class="os">SOURCE</span><h3 data-i18n="d3t">源码运行</h3><p data-i18n="d3d">需要 Python 3.10+ 与 Node 18+。</p><span class="fmt">python main.py</span></div>
+      </div>
+
+      <div class="start-box reveal">
+        <h3 data-i18n="start_title">从源码启动</h3>
+        <div class="start-cmd">
+<span class="cm"># Windows / macOS / Linux</span><br>
+<span class="p">$</span> python -m pip install -r requirements.txt<br>
+<span class="p">$</span> python main.py
+        </div>
+        <div class="start-url">→ http://127.0.0.1:8787</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div class="foot-brand">
+      <img src="/EdgeSidekick/assets/brand-icon.png" width="24" height="24" alt="">
+      <span data-i18n="foot">EdgeSidekick</span>
+    </div>
+    <div class="foot-links">
+      <a href="#demo" data-i18n="demo_title">产品演示</a>
+      <a href="#features" data-i18n="home_feat_title">功能概览</a>
+      <a href="#download" data-i18n="dl_page_title">下载</a>
+      <a href="/EdgeSidekick/docs/user-guide.zh.html" data-i18n-guide data-i18n="nav_docs">手册</a>
+      <a href="https://github.com/GQQI/EdgeSidekick">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="/EdgeSidekick/js/main.js"></script>
+</body>
+</html>

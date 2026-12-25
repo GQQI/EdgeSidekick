@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "pdf-ocr",
+  "name": "PDF OCR",
+  "version": "1.0.1",
+  "author": "EdgeSidekick",
+  "source": "pdf-ocr-service/sidekick-plugin/pdf-ocr",
+  "description": "把本地 PDF 上传到 PP-Structure OCR 服务，只返回识别出的正文文字（不含完整 JSON）。安装后在插件凭据里配置 OCR 服务 URL 即可。",
+  "category": "文档处理",
+  "tags": ["pdf", "ocr", "paddle", "ppstructure"],
+  "icon": "icon.svg",
+  "entry": "main.py",
+  "timeout": 300,
+  "network": ["127.0.0.1", "localhost"],
+  "credentials": [
+    {
+      "name": "ocr_url",
+      "label": "OCR 服务地址",
+      "type": "text",
+      "required": true,
+      "default": "http://127.0.0.1:19080",
+      "placeholder": "http://127.0.0.1:19080",
+      "help": "服务根地址，不要带 /ocr。例如 http://127.0.0.1:19080 或 http://gpu-host:19080"
+    }
+  ],
+  "tools": [
+    {
+      "name": "ocr_pdf",
+      "label": "识别 PDF 文字",
+      "readonly": true,
+      "description": "Upload a local PDF to the configured PP-Structure OCR service and return only the extracted plain text (full_text). Use when the user wants text from a scanned or image PDF. Pass an absolute local file path ending with .pdf.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pdf_path": {
+            "type": "string",
+            "description": "Absolute path to a local .pdf file on this machine"
+          },
+          "dpi": {
+            "type": "integer",
+            "description": "Render DPI, default 200"
+          },
+          "lang": {
+            "type": "string",
+            "description": "Optional OCR language override, e.g. ch"
+          }
+        },
+        "required": ["pdf_path"]
+      }
+    },
+    {
+      "name": "ocr_health",
+      "label": "检查 OCR 服务",
+      "readonly": true,
+      "description": "Call GET /health on the configured OCR service and report ready status.",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ]
+}

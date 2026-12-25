@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="RAGFlow 知识库">
+  <defs>
+    <linearGradient id="bg" x1="16" y1="8" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1B6FFB"/>
+      <stop offset="1" stop-color="#0B3FB8"/>
+    </linearGradient>
+    <linearGradient id="page" x1="44" y1="30" x2="92" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DCE9FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+  <path d="M36 40c0-4.4 3.6-8 8-8h28l12 12v48c0 4.4-3.6 8-8 8H44c-4.4 0-8-3.6-8-8V40z" fill="url(#page)" opacity=".55"/>
+  <path d="M48 52c0-4.4 3.6-8 8-8h28l12 12v48c0 4.4-3.6 8-8 8H56c-4.4 0-8-3.6-8-8V52z" fill="url(#page)"/>
+  <path d="M84 44l12 12H88c-2.2 0-4-1.8-4-4V44z" fill="#9DBEF8"/>
+  <g stroke="#1B6FFB" stroke-width="4" stroke-linecap="round">
+    <path d="M60 66h28"/>
+    <path d="M60 78h20"/>
+    <path d="M60 90h14"/>
+  </g>
+  <circle cx="88" cy="88" r="14" fill="#FFFFFF" stroke="#1B6FFB" stroke-width="5"/>
+  <path d="M98.5 98.5L108 108" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+  <path d="M98.5 98.5L108 108" stroke="#1B6FFB" stroke-width="4" stroke-linecap="round"/>
+</svg>

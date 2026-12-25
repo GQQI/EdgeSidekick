@@ -1,0 +1,22 @@
+{
+  "name": "sidekick-desktop",
+  "private": true,
+  "version": "0.3.1",
+  "description": "Sidekick desktop shell — live embedded browser (Electron BrowserView)",
+  "author": "Sidekick",
+  "homepage": "https://www.yutianlang.com",
+  "main": "main.mjs",
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "dist": "electron-builder --win",
+    "dist:dir": "electron-builder --win dir",
+    "dist:kylin": "electron-builder --linux deb AppImage tar.gz",
+    "dist:linux": "electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  }
+}

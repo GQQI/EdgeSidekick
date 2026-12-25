@@ -1,0 +1,210 @@
+{
+  "skill_runctrl_resources": [
+    {
+      "version": "1.0.0",
+      "saved_at": "2026-09-20T03:08:07.438430+00:00",
+      "change_note": "verify-update-path",
+      "snapshot": {
+        "skill_id": "skill_runctrl_resources",
+        "name": "运行控制-资源",
+        "category": "E.试验执行/E1.运行控制",
+        "type": "atomic",
+        "version": "1.0.0",
+        "status": "enabled",
+        "lifecycle": "published",
+        "description": "获取或删除运行控制平台资源列表（GET /resources，DELETE /resource?id=）",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "list",
+                "delete",
+                "get",
+                "GET"
+              ],
+              "description": "list/get → GET /resources；delete → DELETE /resource?id="
+            },
+            "id": {
+              "type": "string",
+              "description": "删除时必填，对应 query id"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "action": {
+                    "const": "delete"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "id"
+                ]
+              }
+            }
+          ]
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "integer",
+              "description": "200 表示成功"
+            },
+            "message": {
+              "type": "string"
+            },
+            "data": {
+              "oneOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {},
+                      "resouce_name": {
+                        "type": "string",
+                        "description": "文档字段名（拼写如此）"
+                      },
+                      "resource_ip": {
+                        "type": "string"
+                      },
+                      "resource_mac": {
+                        "type": "string"
+                      },
+                      "models": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {},
+                            "model_name": {
+                              "type": "string"
+                            },
+                            "model_state": {
+                              "type": "string"
+                            },
+                            "exe_name": {
+                              "type": "string"
+                            },
+                            "path": {
+                              "type": "string"
+                            },
+                            "route_path": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "string",
+                  "const": ""
+                }
+              ],
+              "description": "list 时为资源数组；delete 时为 \"\""
+            },
+            "display": {
+              "type": "string",
+              "description": "本系统生成的中文展示（非平台字段）"
+            }
+          },
+          "required": [
+            "code",
+            "message",
+            "data"
+          ]
+        },
+        "tool_mapping": {
+          "tool_name": "runctrl_resources",
+          "api_endpoint": "/resources",
+          "cli_command": "",
+          "adapter_type": "rest",
+          "http_method": "GET",
+          "operations": {
+            "": {
+              "method": "GET",
+              "path": "/resources",
+              "query": [],
+              "body": [],
+              "required": [],
+              "description": "默认：获取资源列表"
+            },
+            "list": {
+              "method": "GET",
+              "path": "/resources",
+              "query": [],
+              "body": [],
+              "required": [],
+              "description": ""
+            },
+            "get": {
+              "method": "GET",
+              "path": "/resources",
+              "query": [],
+              "body": [],
+              "required": [],
+              "description": ""
+            },
+            "GET": {
+              "method": "GET",
+              "path": "/resources",
+              "query": [],
+              "body": [],
+              "required": [],
+              "description": ""
+            },
+            "delete": {
+              "method": "DELETE",
+              "path": "/resource",
+              "query": [
+                "id"
+              ],
+              "body": [],
+              "required": [
+                "id"
+              ],
+              "description": "删除资源，id 必填"
+            }
+          }
+        },
+        "intelligence_hints": "默认 list；删除必须带 id。响应字段含 resouce_name（文档拼写）。一句话多个任务时由执行调度按技能逐个调用；GET 的 data 用中文表格展示，其它接口 data 为空字符串只报告成功。",
+        "boundary_constraints": "只访问 /resources 与 /resource",
+        "retry_policy": {
+          "max_retries": 3,
+          "backoff": "exponential"
+        },
+        "timeout_seconds": 300,
+        "tags": [
+          "运行控制",
+          "资源"
+        ],
+        "created_by": "system",
+        "is_preset": true,
+        "derived_from": null,
+        "objective": "调用 GET /resources 或 DELETE /resource",
+        "estimated_duration": "约 3s",
+        "tool_command": "simops_invoke_skill {action}",
+        "risk_notes": [],
+        "stats": {
+          "call_count": 0,
+          "success_count": 0,
+          "avg_duration_ms": 0,
+          "common_failures": []
+        },
+        "skill_md": "",
+        "created_at": "2026-09-20T03:08:07.417721Z",
+        "updated_at": "2026-09-20T03:08:07.417721Z"
+      }
+    }
+  ]
+}

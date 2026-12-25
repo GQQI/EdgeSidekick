@@ -1,0 +1,223 @@
+/* 共享栏、公告、浏览器占位和列表分页。 */
+
+/* --- share / browser / pager polish --- */
+.social-topbar-right { display:flex; align-items:center; gap:6px; }
+.social-share-pane { min-height:0; }
+.social-share-body { flex:1; min-height:0; overflow:auto; }
+.social-share-tool {
+  flex:1;
+  min-height: min(62vh, 560px);
+  display:flex;
+  flex-direction:column;
+  border:1px solid var(--line, rgba(15,23,42,.12));
+  border-radius:12px;
+  overflow:hidden;
+  background:var(--surface-strong, #fff);
+}
+.social-share-tool > * { flex:1; min-height:0; height:100%; }
+.social-share-item {
+  border:1px solid var(--line, rgba(15,23,42,.12));
+  border-radius:14px;
+  padding:12px 14px;
+  background:var(--surface-strong, #fff);
+  box-shadow:0 1px 2px rgba(15,23,42,.04);
+}
+.social-share-item.from-agent {
+  border-color: color-mix(in srgb, var(--social-accent,#2563eb) 35%, var(--line));
+  background: color-mix(in srgb, var(--social-accent,#2563eb) 6%, var(--surface-strong,#fff));
+}
+.social-ann-item {
+  background: color-mix(in srgb, #f59e0b 8%, var(--surface-strong,#fff));
+  border-color: color-mix(in srgb, #f59e0b 30%, var(--line));
+}
+.social-ann-board {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 2px 2px 16px;
+}
+.social-ann-intro,
+.social-ann-empty {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-soft, #475569);
+}
+.social-ann-intro {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--social-accent, #2563eb) 8%, var(--surface-strong, #fff));
+}
+.social-ann-empty {
+  padding: 22px 8px 8px;
+  text-align: center;
+}
+.social-ann-card {
+  position: relative;
+  margin: 0;
+  padding: 12px 14px 10px 16px;
+  border-radius: 14px;
+  background: var(--surface-strong, #fff);
+  border: 1px solid color-mix(in srgb, #d97706 26%, var(--line, rgba(15,23,42,.1)));
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03);
+}
+.social-ann-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 99px;
+  background: #d97706;
+}
+.social-ann-kicker {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  color: #b45309;
+}
+.social-ann-title {
+  margin: 3px 0 6px;
+  font-size: 15px;
+  font-weight: 680;
+  line-height: 1.35;
+}
+.social-ann-body {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.social-ann-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+.social-ann-meta {
+  font-size: 11px;
+  color: var(--muted, #64748b);
+}
+.social-ann-drop {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 12px;
+  color: var(--muted, #64748b);
+  cursor: pointer;
+}
+.social-ann-drop:hover { color: #b91c1c; }
+.social-ann-add {
+  margin-top: 4px;
+}
+.social-ann-add summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--muted, #64748b);
+  list-style: none;
+}
+.social-ann-add summary::-webkit-details-marker { display: none; }
+.social-ann-add .social-mini-form {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+html[data-theme="dark"] .social-ann-card {
+  background: var(--surface-strong, #161b22);
+}
+html[data-theme="dark"] .social-ann-intro {
+  background: color-mix(in srgb, var(--social-accent, #2563eb) 16%, transparent);
+}
+.social-share-item-head {
+  display:flex; align-items:flex-start; justify-content:space-between; gap:8px; margin-bottom:6px;
+}
+.social-share-item-title { font-weight:650; font-size:.95rem; }
+.social-share-item-body { font-size:.88rem; color:var(--ink-soft, #475569); white-space:pre-wrap; line-height:1.45; }
+.social-share-item-meta {
+  display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px;
+}
+.social-share-author {
+  font-size:.72rem; border-radius:999px; padding:2px 8px; white-space:nowrap;
+  background:rgba(100,116,139,.12); color:var(--muted,#64748b);
+}
+.social-share-author.agent {
+  background:rgba(37,99,235,.12); color:#1d4ed8;
+}
+.social-share-composer { gap:8px; }
+.social-share-author-pick {
+  display:flex; flex-direction:column; gap:4px; font-size:.8rem; color:var(--muted);
+}
+.social-share-author-pick select {
+  border:1px solid var(--line); border-radius:10px; padding:8px 10px; background:var(--surface-strong,#fff); color:inherit;
+}
+.social-share-to-note { margin-top:4px; font-size:.75rem; }
+.social-browser-modal {
+  display:flex; flex-direction:column;
+}
+.social-browser-body {
+  flex:1; min-height:0; overflow:hidden; padding:0 8px 8px;
+  display:flex; flex-direction:column;
+}
+.social-browser-body > * { flex:1; min-height:0; height:100%; }
+.social-list-pager {
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  padding:10px 4px 4px;
+}
+.social-chat-list { flex:1; min-height:0; }
+.social-home { min-height:0; }
+html[data-theme="dark"] .social-share-item {
+  background:var(--surface-strong,#161b22);
+}
+html[data-theme="dark"] .social-share-tool {
+  background:var(--surface-strong,#161b22);
+}
+
+/* embedded collab tools fill share / browser panes */
+.social-share-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+.social-share-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+.social-share-tool,
+.social-browser-body {
+  flex: 1;
+  min-height: min(62vh, 560px);
+  display: flex;
+  flex-direction: column;
+}
+.social-share-tool .panel-wrap,
+.social-share-tool .side-panel-wrap,
+.social-share-tool .ws-hub-wrap,
+.social-browser-body .panel-wrap,
+.social-browser-body .side-panel-wrap,
+.social-browser-body .ws-hub-wrap {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  max-height: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+.social-body.has-share {
+  min-height: 0;
+  height: 100%;
+  align-items: stretch;
+}
+.social-chat-main {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+

@@ -1,0 +1,413 @@
+/* Chat hierarchy: primary answer > folded process > compact tool rows.
+   Modelled after the simops / deepseek-harness transcript layout. */
+
+/* Final answer: calm card, readable typography. */
+.thread .bubble {
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+}
+
+.thread .bubble.assistant {
+  border-radius: 4px 14px 14px 14px;
+  border-color: color-mix(in srgb, var(--bubble-border) 55%, transparent);
+  padding: 12px 16px;
+}
+
+.thread .bubble.assistant .bubble-head {
+  margin-bottom: 4px;
+}
+
+.thread .bubble.assistant .markdown {
+  font-size: 0.95rem;
+  line-height: 1.72;
+}
+
+/* User message: compact right-aligned bubble like a chat transcript. */
+.thread .bubble.user {
+  align-self: flex-end;
+  width: fit-content;
+  max-width: min(88%, 760px);
+  border-radius: 14px 14px 4px 14px;
+  border-color: color-mix(in srgb, var(--bubble-user-border) 70%, transparent);
+  background: var(--bubble-user-bg);
+  padding: 10px 14px;
+  box-shadow: none;
+}
+
+.thread .bubble.user .bubble-head {
+  margin-bottom: 4px;
+}
+
+/* Folded process group: clear disclosure row above the final answer. */
+.chat-process-group {
+  align-self: stretch;
+  margin: 0 0 4px 2px;
+  color: var(--muted);
+  min-width: 0;
+}
+
+.chat-process-toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  max-width: 100%;
+  padding: 8px 11px;
+  border: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 68%, transparent);
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.chat-process-toggle:hover,
+.chat-process-toggle:focus-visible {
+  background: color-mix(in srgb, var(--surface-strong) 78%, var(--accent-soft));
+  border-color: var(--accent-border);
+  color: var(--ink);
+  outline: none;
+}
+
+.chat-process-group.is-live .chat-process-toggle {
+  border-color: color-mix(in srgb, var(--accent-border) 75%, var(--line));
+  background: color-mix(in srgb, var(--surface) 72%, var(--accent-soft));
+  color: var(--ink);
+  box-shadow: 0 1px 5px color-mix(in srgb, var(--accent-shadow) 30%, transparent);
+}
+
+.chat-process-group.is-open .chat-process-toggle {
+  border-color: color-mix(in srgb, var(--accent-border) 55%, var(--line));
+  border-bottom-left-radius: 7px;
+  border-bottom-right-radius: 7px;
+}
+
+.chat-process-spinner {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-top-color: var(--accent);
+  animation: chat-process-spin 0.85s linear infinite;
+}
+
+@keyframes chat-process-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-process-spinner {
+    animation: none;
+  }
+}
+
+.chat-process-dot {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--accent) 22%, var(--surface-strong));
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent-border) 65%, transparent);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.chat-process-dot::before {
+  content: "✓";
+}
+
+.chat-process-title {
+  flex: none;
+  font-weight: 600;
+  white-space: nowrap;
+  color: inherit;
+}
+
+.chat-process-preview {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.77rem;
+  color: color-mix(in srgb, var(--ink-soft) 72%, var(--muted));
+}
+
+.chat-process-chevron {
+  flex: none;
+  font-size: 0.74rem;
+  opacity: 0.9;
+  transition: transform 0.15s ease;
+}
+
+.chat-process-chevron:not(.is-open) {
+  transform: rotate(-90deg);
+}
+
+.chat-process-entries {
+  margin: 5px 0 4px 12px;
+  padding: 10px 10px 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  border-left: 2px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  display: block;
+  max-height: min(50vh, 480px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.chat-process-entries-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.chat-process-entry {
+  min-width: 0;
+}
+
+/* Tool cards inside the folded group must stay clearly readable against the
+   panel: solid surface, accent rail, stronger type and status colours. */
+.chat-process-entries .tool-chip {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: min(100%, 760px);
+  border: 1px solid color-mix(in srgb, var(--line-strong) 70%, var(--accent) 30%);
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--surface-strong) 90%, var(--accent) 10%);
+  padding: 8px 11px;
+  border-radius: 10px;
+  gap: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  color: var(--ink-soft);
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.chat-process-entries .tool-chip:hover,
+.chat-process-entries .tool-chip.active {
+  border-color: var(--accent-border);
+  border-left-color: var(--accent);
+  background: color-mix(in srgb, var(--surface-strong) 82%, var(--accent) 18%);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--accent-shadow) 45%, transparent);
+}
+
+.chat-process-entries .tool-chip:focus-visible,
+.chat-process-entries .file-ref-card:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 1px;
+}
+
+.chat-process-entries .tool-chip-mark {
+  width: 20px;
+  height: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--accent) 22%, var(--surface-strong));
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent-border) 65%, transparent);
+}
+
+.chat-process-entries .tool-chip-name {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  letter-spacing: 0;
+}
+
+.chat-process-entries .tool-chip-summary {
+  font-size: 0.79rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.chat-process-entries .tool-chip-hint {
+  font-size: 0.7rem;
+  color: var(--muted);
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-2) 80%, transparent);
+}
+
+.chat-process-entries .tool-chip.pending {
+  border-color: color-mix(in srgb, var(--warn) 55%, var(--line));
+  border-left-color: var(--warn);
+  background: color-mix(in srgb, var(--surface-strong) 86%, var(--warn) 14%);
+}
+
+.chat-process-entries .tool-chip.pending .tool-chip-mark {
+  background: color-mix(in srgb, var(--warn) 18%, var(--surface-strong));
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 45%, transparent);
+}
+
+.chat-process-entries .tool-chip.error {
+  border-color: color-mix(in srgb, var(--danger) 55%, var(--line));
+  border-left-color: var(--danger);
+  background: color-mix(in srgb, var(--surface-strong) 86%, var(--danger) 14%);
+}
+
+.chat-process-entries .tool-chip.error .tool-chip-mark {
+  background: color-mix(in srgb, var(--danger) 18%, var(--surface-strong));
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+}
+
+.chat-process-entries .tool-chip.streaming {
+  border-left-color: var(--accent);
+}
+
+.chat-process-entries .file-ref-card {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: min(100%, 760px);
+  border: 1px solid color-mix(in srgb, var(--line-strong) 70%, var(--accent) 30%);
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--surface-strong) 90%, var(--accent) 10%);
+  padding: 8px 11px;
+  border-radius: 10px;
+  gap: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.chat-process-entries .file-ref-card:hover,
+.chat-process-entries .file-ref-card.active {
+  border-color: var(--accent-border);
+  border-left-color: var(--accent);
+  background: color-mix(in srgb, var(--surface-strong) 82%, var(--accent) 18%);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--accent-shadow) 45%, transparent);
+}
+
+.chat-process-entries .file-ref-card.pending {
+  border-left-color: var(--warn);
+}
+
+.chat-process-entries .file-ref-card .file-ref-body strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.chat-process-entries .file-ref-card .file-ref-body span {
+  color: var(--ink-soft);
+  opacity: 0.78;
+}
+
+.chat-process-entries .file-ref-card .file-ref-status {
+  color: var(--accent);
+}
+
+.chat-process-entries .file-ref-card.pending .file-ref-status {
+  color: var(--warn);
+}
+
+.chat-process-thought {
+  padding: 2px 2px 6px;
+  color: var(--ink-soft);
+}
+
+.chat-process-thought-label {
+  display: inline-block;
+  margin-bottom: 5px;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--accent-border) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface-strong));
+  color: var(--accent);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.chat-process-thought .markdown {
+  font-size: 0.83rem;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--ink-soft) 78%, var(--muted));
+}
+
+.chat-process-thought .markdown p {
+  margin: 0.35em 0;
+}
+
+.chat-process-narration {
+  padding: 2px;
+  color: var(--ink-soft);
+}
+
+.chat-process-narration .markdown {
+  font-size: 0.83rem;
+  line-height: 1.7;
+}
+
+html[data-theme="dark"] .thread .bubble {
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+}
+
+html[data-theme="dark"] .chat-process-entries {
+  border-color: rgba(244, 246, 248, 0.16);
+  border-left-color: color-mix(in srgb, var(--accent) 45%, rgba(244, 246, 248, 0.16));
+}
+
+/* Keep the reader's viewport anchored when unpinned while streaming content
+   above the fold changes height (e.g. a tool card completes). */
+.thread {
+  overflow-anchor: auto;
+}
+
+.chat-process-more {
+  margin-top: 6px;
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--line-strong) 65%, var(--accent-border));
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--surface-strong) 82%, var(--accent-soft));
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.chat-process-more:hover {
+  border-color: var(--accent-border);
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+
+.chat-process-raw {
+  margin: 4px 0 0;
+  padding: 8px 10px;
+  max-height: min(46vh, 440px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface-2) 82%, transparent);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

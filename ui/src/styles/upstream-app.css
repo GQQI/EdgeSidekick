@@ -1,0 +1,13 @@
+/* 工作台样式入口。后面的文件会覆盖前面的同名规则，请保持这个顺序。 */
+
+@import "./app/base.css";
+@import "./app/thread.css";
+@import "./app/schedules.css";
+@import "./app/plan.css";
+@import "./app/menus.css";
+@import "./app/settings.css";
+@import "./app/markdown.css";
+@import "./app/model.css";
+@import "./app/model-layout.css";
+@import "./app/tools.css";
+@import "./app/chat-process.css";

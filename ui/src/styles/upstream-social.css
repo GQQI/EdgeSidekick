@@ -1,0 +1,17 @@
+/* 会话版样式入口。后面的文件会覆盖前面的同名规则，请保持这个顺序。 */
+
+@import "./social/shell.css";
+@import "./social/chrome.css";
+@import "./social/home.css";
+@import "./social/share.css";
+@import "./social/forms.css";
+@import "./social/chat.css";
+@import "./social/embed.css";
+@import "./social/panels.css";
+@import "./social/browser.css";
+@import "./social/composer.css";
+@import "./social/dossier.css";
+@import "./social/thread.css";
+@import "./social/sheets.css";
+@import "./social/editor.css";
+@import "./social/refresh.css";

@@ -1,0 +1,201 @@
+/* 群共享记忆、智能体快捷面板和阅读状态。 */
+
+/* group shared memory panel */
+.social-share-memory { padding: 10px 12px 16px; overflow: auto; min-height: 0; flex: 1; }
+.social-memory-meta { font-size: 12px; color: var(--muted, #64748b); margin-bottom: 10px; }
+.social-memory-h { margin: 12px 0 6px; font-size: 13px; font-weight: 650; }
+.social-memory-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.social-memory-list li {
+  padding: 8px 10px; border-radius: 10px;
+  background: var(--surface-strong, #fff);
+  border: 1px solid var(--line, rgba(15,23,42,.1));
+  display: flex; flex-direction: column; gap: 4px; font-size: 13px;
+}
+.social-memory-list em { font-style: normal; color: var(--muted, #64748b); font-size: 12px; }
+.social-memory-user { color: var(--ink, #0f172a); font-weight: 600; }
+html[data-theme="dark"] .social-memory-list li { background: #1a212b; border-color: rgba(148,163,184,.2); }
+
+
+.social-memory-digest {
+  font-size: 12px;
+  color: var(--muted, #64748b);
+  line-height: 1.45;
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--social-accent, #2563eb) 8%, transparent);
+}
+.social-memory-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.social-memory-x {
+  border: 0;
+  background: transparent;
+  color: var(--muted, #64748b);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.social-memory-x:hover {
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.08);
+}
+
+
+/* Agent quick panel (DM / live tasks) */
+.social-agent-panel {
+  width: min(420px, 92vw);
+  max-height: min(560px, 84vh);
+  display: flex;
+  flex-direction: column;
+}
+.social-agent-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.social-agent-panel-title .social-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 600;
+}
+.social-agent-panel-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px 0;
+}
+.social-agent-panel-tabs button {
+  border: 0;
+  background: transparent;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--muted, #64748b);
+}
+.social-agent-panel-tabs button.on {
+  background: color-mix(in srgb, var(--accent, #3b82f6) 16%, transparent);
+  color: var(--text, #0f172a);
+  font-weight: 600;
+}
+.social-agent-panel-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 14px;
+}
+.social-agent-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border, #e2e8f0);
+  background: var(--panel, #fff);
+  cursor: pointer;
+}
+.social-agent-action:hover {
+  border-color: var(--accent, #3b82f6);
+}
+.social-agent-panel-tasks {
+  padding: 12px 14px 16px;
+  overflow: auto;
+}
+.social-agent-task-h {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted, #64748b);
+  margin: 8px 0 6px;
+}
+.social-agent-task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.social-agent-task-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--panel-2, #f8fafc) 100%, transparent);
+  font-size: 13px;
+}
+.social-agent-task-list li em {
+  color: var(--muted, #64748b);
+  font-style: normal;
+  font-size: 12px;
+}
+.social-agent-task-list.done li {
+  opacity: 0.65;
+  text-decoration: line-through;
+}
+
+
+/* Agent reading / observing loader in group chat */
+.social-bubble.agent.reading {
+  opacity: 0.92;
+  min-width: 10em;
+}
+.social-reading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted, #64748b);
+  font-size: 13px;
+}
+.social-reading-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+.social-reading-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+  animation: social-reading-bounce 1.2s infinite ease-in-out;
+}
+.social-reading-dots i:nth-child(2) { animation-delay: 0.15s; }
+.social-reading-dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes social-reading-bounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.3; }
+  40% { transform: translateY(-3px); opacity: 1; }
+}
+
+
+/* Shared group reading status (not a chat bubble) */
+.social-msg.system.social-reading-status {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  margin-top: 8px;
+  opacity: 0.95;
+  text-align: left;
+  font-size: 12.5px;
+  color: var(--muted, #64748b);
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--line, #e2e8f0) 85%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--panel, #fff) 90%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+.social-reading-status-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+

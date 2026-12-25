@@ -1,0 +1,81 @@
+# Secrets & local env
+.env
+src/data/model.json
+src/data/workspace.json
+src/data/.local_token
+src/data/.secret_key
+src/data/auth_tokens.json
+src/data/users.json
+src/data/tenants/
+
+# Runtime data (do not commit)
+src/sessions/*
+!src/sessions/.gitkeep
+src/data/fs_undo/
+src/memory/**
+!src/memory/MEMORY.md
+src/workspace/**
+!src/workspace/.gitkeep
+
+# Legacy / accidental runtime root (never commit)
+backend/
+
+# Agent scratch, one-off patches, and local backups (never commit)
+_backup_*/
+_patch_*.py
+_scan_*.py
+_chk*.py
+_fix_*.py
+_s_*.txt
+
+# Per-user installed skills live under src/data/tenants/ (ignored above).
+# Bundled seed skills in src/skills are committed.
+_vendor_skills/
+_vendor_superpowers/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+tests/.scratch/
+*.log
+
+# Per-workspace codebase index
+**/.sidekick/
+
+# UI
+ui/node_modules/
+ui/dist/
+frontend/
+
+# Desktop (Electron)
+desktop/node_modules/
+desktop/dist/
+
+# Offline installer payloads (rebuilt by scripts/build-windows.ps1 / build-kylin.sh)
+packaging/windows/cache/
+packaging/windows/payload/
+packaging/kylin/cache/
+packaging/kylin/payload/
+
+# Local Python interpreter tip (machine-specific)
+.sidekick-python
+scripts/.ensure-python.tmp
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Runtime / user data (never commit)
+src/data/logs/
+src/data/*.json
+!src/data/model.json.example
+src/agents/**
+src/user-skills/
+.sidekick/
